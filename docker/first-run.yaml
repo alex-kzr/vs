@@ -1,0 +1,11 @@
+services:
+  api:
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if [ -e "$$VACANCY_DB" ]; then
+          echo "Database already exists. Start with docker compose up -d --wait." >&2
+          exit 1
+        fi
+        exec server --create-database

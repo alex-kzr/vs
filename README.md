@@ -4,7 +4,8 @@
 
 | Задача | Где начать |
 | --- | --- |
-| Запустить приложение из исходников | [Установка и запуск](https://github.com/alex-kzr/vs/blob/main/start.md) |
+| Запустить в Docker Desktop | [Docker Compose и новая база SQLite](docker.md) |
+| Запустить без Docker | [Сборка через Rust и Node.js](start.md) |
 | Попробовать поиск без доступа к внешним сервисам | [Первая вакансия и дальнейшая работа](https://github.com/alex-kzr/vs/blob/main/guide.md) |
 | Разобраться в хранении данных и изменить код | [Архитектура и тесты](https://github.com/alex-kzr/vs/blob/main/architecture.md) |
 | Подключить локальный клиент | [HTTP API с примерами PowerShell](https://github.com/alex-kzr/vs/blob/main/api.md) |
@@ -14,7 +15,7 @@
 - [vs-backend](https://github.com/alex-kzr/vs-backend) — сервер на Rust, HTTP API, миграции SQLite, поиск и импорт.
 - [vs-frontend](https://github.com/alex-kzr/vs-frontend) — интерфейс на React и TypeScript, сборка Vite и браузерные тесты.
 
-Для запуска достаточно этих двух репозиториев. Этот репозиторий содержит только документацию.
+Для локальной сборки достаточно этих двух репозиториев. Для запуска в Docker понадобятся также [compose.yaml](compose.yaml) и [файлы сборки](docker/) из этого репозитория.
 
 ## Что происходит с данными
 

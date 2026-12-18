@@ -1,0 +1,34 @@
+name: vs-demo
+services:
+  api:
+    build:
+      context: ../vs-backend
+      dockerfile: ../vs/docker/api.Dockerfile
+    environment:
+      VACANCY_DB: /data/vacancy.sqlite3
+    volumes:
+      - database:/data
+    ports:
+      - "127.0.0.1:48173:80"
+    stop_signal: SIGINT
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:48173/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+  web:
+    build:
+      context: ../vs-frontend
+      dockerfile: ../vs/docker/web.Dockerfile
+    network_mode: service:api
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+
+volumes:
+  database:
+    external: true
+    name: vs-demo-data
